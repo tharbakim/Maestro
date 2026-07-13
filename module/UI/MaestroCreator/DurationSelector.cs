@@ -14,11 +14,13 @@ namespace Maestro.UI.MaestroCreator
             public const int Height = 30;
             public const int BpmLabelWidth = 40;
             public const int BpmInputWidth = 50;
-            public const int NoteButtonWidth = 40;
+            public const int NoteButtonWidth = 38;
             public const int NoteButtonHeight = 26;
             public const int Spacing = 5;
-            public const int NoteButtonsLeftMargin = 15;
+            public const int NoteButtonsLeftMargin = 10;
             public const int NoteButtonGap = 2;
+            public const int DottedButtonWidth = 40;
+            public const int DottedButtonSpacing = 6;
 
             // BPM range based on music theory:
             // Min 20: Larghissimo (extremely slow, rare but valid)
@@ -86,7 +88,15 @@ namespace Maestro.UI.MaestroCreator
         private readonly TextBox _bpmInput;
         private readonly Panel[] _noteButtons;
         private readonly Label[] _noteLabels;
-        private readonly NoteType[] _noteTypes = { NoteType.Whole, NoteType.Half, NoteType.Quarter, NoteType.Eighth, NoteType.Sixteenth };
+        private readonly NoteType[] _noteTypes =
+        {
+            NoteType.Whole,
+            NoteType.Half,
+            NoteType.Quarter,
+            NoteType.Triplet,
+            NoteType.Eighth,
+            NoteType.Sixteenth
+        };
         private readonly Panel _dottedButton;
         private readonly Label _dottedLabel;
 
@@ -182,12 +192,12 @@ namespace Maestro.UI.MaestroCreator
             }
 
             // Dotted note toggle button
-            var dottedX = noteX + _noteTypes.Length * (Layout.NoteButtonWidth + Layout.NoteButtonGap) + 10;
+            var dottedX = noteX + _noteTypes.Length * (Layout.NoteButtonWidth + Layout.NoteButtonGap) + Layout.DottedButtonSpacing;
             _dottedButton = new Panel
             {
                 Parent = this,
                 Location = new Point(dottedX, 0),
-                Size = new Point(42, Layout.NoteButtonHeight),
+                Size = new Point(Layout.DottedButtonWidth, Layout.NoteButtonHeight),
                 BackgroundColor = MaestroTheme.GhostButtonBackground,
                 BasicTooltipText = "Dotted note (+50% duration)"
             };
@@ -197,7 +207,7 @@ namespace Maestro.UI.MaestroCreator
                 Parent = _dottedButton,
                 Text = "Dot",
                 Location = new Point(0, 0),
-                Size = new Point(42, Layout.NoteButtonHeight),
+                Size = new Point(Layout.DottedButtonWidth, Layout.NoteButtonHeight),
                 Font = GameService.Content.DefaultFont12,
                 TextColor = MaestroTheme.GhostButtonText,
                 HorizontalAlignment = HorizontalAlignment.Center,
@@ -230,6 +240,8 @@ namespace Maestro.UI.MaestroCreator
                     return "1/2";
                 case NoteType.Quarter:
                     return "1/4";
+                case NoteType.Triplet:
+                    return "1/3";
                 case NoteType.Eighth:
                     return "1/8";
                 case NoteType.Sixteenth:

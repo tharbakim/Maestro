@@ -24,6 +24,9 @@
 
 The Creator lets you compose songs in-game with a visual piano keyboard. Notes appear as colored chips in the sequence panel.
 
+The duration selector includes whole, half, quarter, triplet (`1/3` beat),
+eighth, and sixteenth notes. Enable **Dot** to add 50% to the selected duration.
+
 ### Note Selection
 
 You can select notes to preview or delete specific sections of your composition:
