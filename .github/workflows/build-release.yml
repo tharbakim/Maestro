@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     name: Build Maestro module
-    runs-on: [self-hosted, Windows, X64]
+    runs-on: windows-2022
 
     steps:
       - name: Check out released source
