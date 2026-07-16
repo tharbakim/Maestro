@@ -73,8 +73,7 @@ jobs:
             Invoke-RestMethod -Uri $deleteUri -Method Delete -Headers $headers
           }
 
-          $uploadUrl = $release.upload_url -replace '\{\?name,label\}$', ''
-          $assetUri = "$uploadUrl?name=$([uri]::EscapeDataString($env:ASSET_NAME))"
+          $assetUri = "https://uploads.github.com/repos/$env:GITHUB_REPOSITORY/releases/$($release.id)/assets?name=$([uri]::EscapeDataString($env:ASSET_NAME))"
 
           Invoke-RestMethod `
             -Uri $assetUri `
