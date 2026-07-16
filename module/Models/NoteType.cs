@@ -5,6 +5,7 @@ namespace Maestro.Models
         Whole,      // 𝅝 - 4 beats
         Half,       // 𝅗𝅥 - 2 beats
         Quarter,    // ♩ - 1 beat
+        Triplet,    // 1/3 beat (quarter-note triplet)
         Eighth,     // ♪ - 1/2 beat
         Sixteenth   // 𝅘𝅥𝅯 - 1/4 beat
     }
@@ -22,6 +23,8 @@ namespace Maestro.Models
                     return (int)(quarterNoteMs * 2);
                 case NoteType.Quarter:
                     return (int)quarterNoteMs;
+                case NoteType.Triplet:
+                    return (int)(quarterNoteMs / 3);
                 case NoteType.Eighth:
                     return (int)(quarterNoteMs / 2);
                 case NoteType.Sixteenth:
@@ -41,6 +44,8 @@ namespace Maestro.Models
                     return "Half";
                 case NoteType.Quarter:
                     return "Quarter";
+                case NoteType.Triplet:
+                    return "Triplet";
                 case NoteType.Eighth:
                     return "Eighth";
                 case NoteType.Sixteenth:

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added a `1/3` triplet duration button to the Maestro Creator. It generates
+  one-third-beat note timings based on the selected BPM.
+
 ## v6.3.0
 
 ### Changed
